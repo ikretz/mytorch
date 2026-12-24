@@ -1,0 +1,16 @@
+[project]
+name = "mytorch"
+version = "0.1.0"
+description = "A toy library for playing around with neural networks"
+readme = "README.md"
+authors = [
+    { name = "Ian Kretz", email = "44385082+ikretz@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.5",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
