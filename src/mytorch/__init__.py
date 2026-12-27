@@ -1,2 +1,3 @@
-def hello() -> str:
-    return "Hello from mytorch!"
+"""
+A toy library for playing around with neural networks.
+"""
