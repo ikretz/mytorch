@@ -1,5 +1,5 @@
 """
-Provides a class representing fully-connected layers in a neural network.
+Provides a class representing fully-connected affine layers in a neural network.
 """
 
 from typing import Callable
@@ -7,29 +7,24 @@ from typing import Callable
 import numpy as np
 import numpy.typing as npt
 
-from . import Layer
+from ..component import Component
 
 
-class Dense(Layer):
+class Affine(Component):
     """
-    A fully-connected layer in a neural network.
+    A fully-connected neural network layer that applies an affine transformation.
     """
     def __init__(
         self,
         out_features: int,
         in_features: int,
-        activation: Callable[[npt.NDArray], npt.NDArray] | None = None,
     ):
         """
-        Initialize a new `Dense` instance.
+        Initialize a new `Affine` instance.
 
         Args:
             out_features: The dimension of vectors in the codomain of the layer's forward pass.
             in_features: The dimension of vectors in the domain of the layer's forward pass.
-            activation:
-                An optional activation function to apply within each unit to the result
-                of its affine transformation. When no function is provided, the layer simply
-                implements an affine transformation.
 
         Raises:
             ValueError:
@@ -41,8 +36,6 @@ class Dense(Layer):
         # TODO(ikretz): Add Glorot weights initialization
         self._weights = np.zeros((out_features, in_features))
         self._bias = np.zeros((1, out_features))
-
-        self._activation = activation
 
     @property
     def weights(self) -> npt.NDArray:
@@ -116,7 +109,7 @@ class Dense(Layer):
 
     def forward(self, a_in: npt.NDArray) -> npt.NDArray:
         """
-        Apply the dense layer's forward pass.
+        Apply the layer's forward pass.
 
         Args:
             a_in: A matrix of input activation row vectors to send through the layer.
@@ -127,11 +120,4 @@ class Dense(Layer):
 
             The output is guaranteed to have the same number of rows as the input.
         """
-        z = a_in @ self._weights.T + self._bias
-
-        if self._activation is not None:
-            a_out = self._activation(z)
-        else:
-            a_out = z
-
-        return a_out
+        return a_in @ self._weights.T + self._bias
