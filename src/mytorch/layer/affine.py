@@ -2,8 +2,6 @@
 Provides a class representing fully-connected affine layers in a neural network.
 """
 
-from typing import Callable
-
 import numpy as np
 import numpy.typing as npt
 

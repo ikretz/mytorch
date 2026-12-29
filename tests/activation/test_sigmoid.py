@@ -9,18 +9,12 @@ import torch.nn as nn
 from mytorch.activation.sigmoid import Sigmoid
 
 
-def test_sigmoid_matches_pytorch():
+def test_sigmoid_matches_pytorch(inputs_3x10):
     """
     Test that the `Sigmoid` forward pass matches the expected output from
     a PyTorch reference implementation (`nn.Sigmoid`).
     """
-    inputs = np.array([
-        [0.1, 0.1],
-        [0.4, 0.3],
-        [0.7, 0.5],
-    ])
-
-    actual = Sigmoid().forward(inputs)
-    expected = nn.Sigmoid()(torch.tensor(inputs)).detach().numpy()
+    actual = Sigmoid().forward(inputs_3x10)
+    expected = nn.Sigmoid()(torch.tensor(inputs_3x10)).detach().numpy()
 
     np.testing.assert_allclose(actual, expected)
